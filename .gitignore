@@ -7,3 +7,4 @@ __pycache__
 ml-service/models/*
 !ml-service/models/.gitkeep
 ml-service/data/fake_job_postings.csv
+.vscode/
