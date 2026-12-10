@@ -1,82 +1,206 @@
-## JobGuard: A Hybrid Platform for Detecting Fake Job Postings
+# 🛡️ JobGuard – Job Scam Detection System
 
-**Check a job posting for scam signs before you reply.**
+**An intelligent platform to detect fraudulent job postings and suspicious recruiter messages using Rule-Based Detection and Machine Learning.**
 
-JobGuard is a project designed to help students and job seekers identify suspicious job postings. It checks job descriptions and recruiter messages for possible scam signs and provides a risk score, highlights suspicious phrases, and suggests what to do next.
+JobGuard helps students and job seekers identify potential job scams before responding to suspicious opportunities. It analyzes job descriptions and recruiter messages, generates a risk score, highlights suspicious phrases, and provides safety recommendations.
 
-## Project Structure
+> **Project Status:** Work in Progress 🚧
 
-**frontend/** React + Vite application with login, signup, job checking, result and history pages.
+## 📌 Features
 
-**backend/** Express API for authentication, job analysis, history, rate limiting and security headers.
+- User registration and login
+- Job description and recruiter message analysis
+- Optional recruiter email and job URL analysis
+- Risk score generation (0–100)
+- Risk classification: Low, Medium, and High
+- Suspicious phrase detection and highlighting
+- Rule-based scam detection
+- Naive Bayes text classification
+- Personalized safety recommendations
+- Private analysis history for each user
+- Frontend demo mode without backend connectivity
 
-## Technologies Used
+## 🛠️ Tech Stack
 
-**Frontend:** React.js, Vite
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Backend | Node.js, Express.js |
+| Detection Engine | JavaScript Rule Engine |
+| Machine Learning | Naive Bayes Classifier |
+| Authentication | JWT (HS256) |
+| Password Security | scrypt Hashing |
+| API Security | Rate Limiting, Security Headers |
+| Storage | In-Memory Storage |
 
-**Backend:** Node.js, Express.js
+## ⚙️ How It Works
 
-**Detection:** JavaScript Rule Engine and Naive Bayes Text Model
+JobGuard uses a hybrid detection approach combining rule-based analysis and machine learning.
 
-**Security:** Scrypt password hashing and signed login tokens
+### 1. Rule-Based Detection
 
-**Storage:** In-memory storage (data resets when the server restarts)
+The system checks for suspicious indicators such as:
 
-## Features
+- Registration fees and upfront payment requests
+- Requests for bank details or sensitive identity information
+- Unusual payment methods
+- Unrealistic salary offers
+- Urgency and immediate joining pressure
+- WhatsApp or Telegram contact requests
+- Personal email addresses
+- Suspicious or shortened URLs
+- Mismatched email and website domains
+- Vague job descriptions
 
-**User Authentication:** Users can create an account and log in securely.
+### 2. Machine Learning Detection
 
-**Job Posting Analysis:** Checks job descriptions, recruiter emails and job links.
+A Naive Bayes classifier analyzes the text patterns of submitted job postings and recruiter messages using a sample dataset of genuine and fraudulent postings.
 
-**Rule-Based Detection:** Looks for warning signs such as registration fees, bank or ID requests, unrealistic salaries, urgent hiring messages, personal email addresses and suspicious links.
+### 3. Final Risk Score
 
-**Text Model:** Uses a small Naive Bayes model trained on sample genuine and scam job postings.
+The final score combines:
 
-**Risk Score:** Combines rule-based checks and text model predictions to generate a score between 0 and 100.
+- Rule-Based Score: 60%
+- Machine Learning Score: 40%
 
-**Risk Level:** Displays the result as Low, Medium or High.
+High-severity warnings also enforce minimum risk thresholds:
 
-**Warning Highlights:** Highlights the exact words or phrases that trigger warnings.
+- One high-severity warning: Minimum score of 50
+- Two or more high-severity warnings: Minimum score of 70
 
-**Safety Recommendations:** Provides suggestions based on the warning signs found.
+## 📊 Risk Classification
 
-**Analysis History:** Allows users to view their previous job checks.
+| Risk Score | Risk Level |
+|---|---|
+| 0–33 | 🟢 Low |
+| 34–66 | 🟡 Medium |
+| 67–100 | 🔴 High |
 
-**User-Specific History:** Each user can access their own analysis history.
+## 🚀 Getting Started
 
-**Demo Mode:** Allows users to explore the frontend without running the backend.
+### Prerequisites
 
-## API Endpoints
+- Node.js v20.12 or newer
+- npm
+- Git
 
-| Method | Endpoint | Authentication |
-|---|---|---|
-| POST | `/api/auth/signup` | Not Required |
-| POST | `/api/auth/login` | Not Required |
-| GET | `/api/auth/me` | Required |
-| POST | `/api/analyze` | Required |
-| GET | `/api/history` | Required |
-| GET | `/api/analysis/:id` | Required |
-| GET | `/api/health` | Not Required |
+### Installation
 
-## Future Improvements
+**1. Clone the repository**
 
-**MongoDB Integration:** Store user accounts and analysis history permanently.
+```bash
+git clone https://github.com/YOUR_USERNAME/JobGuard.git
+```
 
-**Machine Learning:** Improve the detection model for better results.
+**2. Navigate to the project directory**
 
-**Report a Scam:** Allow users to report suspicious job postings.
+```bash
+cd JobGuard
+```
 
-**Admin Panel:** Add admin functionality to review reported jobs.
+**3. Install dependencies**
 
-**Model Retraining:** Use admin-approved reports to improve the detection model.
+```bash
+npm run install:all
+```
 
-**Testing and Deployment:** Test the application and make it available online.
+**4. Start the development servers**
 
-## How JobGuard Helps
+```bash
+npm run dev
+```
 
-JobGuard helps users become more aware of common recruitment scams. It highlights suspicious signs in job postings, explains why they may be risky, and provides suggestions to help users make safer decisions before responding to a job opportunity.
-| PATCH | `/api/admin/reports/:id` | Update report status (admin) |
+**5. Open the application**
 
-## Disclaimer
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:5000
 
-JobGuard gives a risk estimate, not a verdict. Always verify a company yourself before sharing personal details or money.
+Create an account to start analyzing job postings.
+
+## 🔐 Environment Variables
+
+### Backend – `backend/.env`
+
+```env
+PORT=5000
+JWT_SECRET=your_secure_random_secret
+CLIENT_ORIGIN=http://localhost:5173
+NODE_ENV=development
+TRUST_PROXY=0
+```
+
+### Frontend – `frontend/.env`
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+For frontend demo mode, leave `VITE_API_URL` empty.
+
+**Important:** Never commit `backend/.env` or expose your JWT secret publicly.
+
+## 📁 Project Structure
+
+```text
+JobGuard/
+├── backend/       # Express API, authentication and analysis
+├── frontend/      # React and Vite application
+├── scripts/       # Setup and development scripts
+├── package.json
+└── README.md
+```
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| POST | `/api/auth/signup` | Create an account | No |
+| POST | `/api/auth/login` | User login | No |
+| GET | `/api/auth/me` | Get current user | Yes |
+| POST | `/api/analyze` | Analyze job posting | Yes |
+| GET | `/api/history` | Get analysis history | Yes |
+| GET | `/api/analysis/:id` | Get specific analysis | Yes |
+| GET | `/api/health` | API health check | No |
+
+## 🛡️ Security Features
+
+- Secure password hashing using scrypt
+- JWT-based authentication (HS256)
+- API rate limiting
+- Security headers
+- Environment-based configuration
+- User-specific analysis history
+
+## ⚠️ Current Limitations
+
+- Data is stored in memory and resets when the server restarts.
+- The Naive Bayes model is trained on a small sample dataset.
+- Report and Admin pages exist in the frontend, but their backend routes are not implemented yet.
+- Detection results may contain false positives or false negatives.
+- JobGuard does not independently verify companies or recruiters.
+
+## 🗺️ Future Enhancements
+
+- [ ] MongoDB integration for persistent storage
+- [ ] Improved machine learning model using Python and Scikit-learn
+- [ ] Report-a-Scam functionality
+- [ ] Admin dashboard and backend routes
+- [ ] Model retraining using admin-approved reports
+- [ ] Automated testing
+- [ ] Improved detection accuracy with larger datasets
+- [ ] Application deployment
+
+## ⚖️ Disclaimer
+
+JobGuard provides a risk estimate, not a definitive verdict. Users should independently verify companies, recruiters, and job opportunities before sharing sensitive personal information or making payments.
+
+## 👩‍💻 Project Details
+
+| Detail | Information |
+|---|---|
+| Project Name | JobGuard |
+| Category | Cybersecurity & Machine Learning |
+| Application Type | Full-Stack Web Application |
+| Detection Approach | Rule-Based + Naive Bayes |
+| Project Status | Work in Progress |
+
