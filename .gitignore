@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.venv
+__pycache__
+*.pyc
+ml-service/models/*
+!ml-service/models/.gitkeep
+ml-service/data/fake_job_postings.csv

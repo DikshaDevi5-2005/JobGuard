@@ -1,0 +1,16 @@
+{
+  "name": "jobguard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "JobGuard: check a job posting for scam signs before you reply (React + Express). Work in progress.",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install && node scripts/setup.js",
+    "setup": "node scripts/setup.js",
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "all": "^0.0.0"
+  }
+}
